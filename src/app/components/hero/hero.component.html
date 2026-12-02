@@ -15,7 +15,10 @@
         </p>
 
         <p class="lead hero-bio mb-4">
-          Desarrollador Full-Stack con <strong>más de 6 años de experiencia</strong> creando, modernizando y manteniendo software empresarial crítico. Especializado en backend con <strong>Java &amp; Spring Boot</strong>, arquitecturas orientadas a servicios (REST / SOAP) y frontends modulares en <strong>Angular y Vue.js</strong> para banca y sector público en Chile y Europa.
+          Desarrollador Full-Stack con <strong>más de 6 años de experiencia</strong> creando, modernizando y manteniendo
+          software empresarial crítico. Especializado en backend con <strong>Java &amp; Spring Boot</strong>,
+          arquitecturas orientadas a servicios (REST / SOAP) y frontends modulares en <strong>Angular y Vue.js</strong>
+          para banca y sector público en Chile y Europa.
         </p>
 
         <div class="d-flex flex-wrap gap-2 gap-sm-3 no-print">
@@ -25,7 +28,8 @@
           <a href="#proyectos" class="btn btn-outline-light btn-lg px-4 fs-6">
             Proyectos destacados
           </a>
-          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg px-3 fs-6">
+          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer"
+            class="btn btn-outline-light btn-lg px-3 fs-6">
             <i class="bi bi-linkedin me-1"></i> LinkedIn
           </a>
         </div>
@@ -42,16 +46,10 @@
 
             <div class="d-flex gap-1 flex-grow-1 overflow-x-auto" role="tablist">
               @for (tab of codeTabs; track tab.id) {
-                <button
-                  type="button"
-                  role="tab"
-                  class="code-tab font-mono"
-                  [class.active]="activeTabId() === tab.id"
-                  [attr.aria-selected]="activeTabId() === tab.id"
-                  (click)="selectTab(tab.id)"
-                >
-                  {{ tab.filename }}
-                </button>
+              <button type="button" role="tab" class="code-tab font-mono" [class.active]="activeTabId() === tab.id"
+                [attr.aria-selected]="activeTabId() === tab.id" (click)="selectTab(tab.id)">
+                {{ tab.filename }}
+              </button>
               }
             </div>
 
@@ -71,13 +69,13 @@
 
     <div class="row g-3 mt-4 pt-4 hero-stats-row">
       @for (stat of stats; track stat.label) {
-        <div class="col-6 col-lg-3">
-          <div class="stat-item h-100 p-3 rounded-3">
-            <div class="stat-value font-mono fw-bold">{{ stat.value }}</div>
-            <div class="stat-label fw-semibold text-white">{{ stat.label }}</div>
-            <div class="stat-detail">{{ stat.detail }}</div>
-          </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-item h-100 p-3 rounded-3">
+          <div class="stat-value font-mono fw-bold">{{ stat.value }}</div>
+          <div class="stat-label fw-semibold text-white">{{ stat.label }}</div>
+          <div class="stat-detail">{{ stat.detail }}</div>
         </div>
+      </div>
       }
     </div>
   </div>
