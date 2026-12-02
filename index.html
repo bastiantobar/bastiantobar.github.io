@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bastián Tobar Mori | Full-Stack Software Engineer</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #0f172a;
+      --accent-blue: #2563eb;
+      --surface-light: #f8fafc;
+      --text-muted-custom: #475569;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 7rem 0 5.5rem;
+    }
+
+    .badge-status {
+      background-color: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      font-weight: 500;
+    }
+
+    /* Cards & Hover Effects */
+    .project-card, .stack-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    .tech-pill {
+      font-size: 0.78rem;
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin: 0.15rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .section-title {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #eff6ff;
+      color: var(--accent-blue);
+      font-size: 1.25rem;
+    }
+
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold font-mono text-dark" href="#">
+        &lt;BastiánTobar /&gt;
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link fw-medium" href="#stack">Stack Técnico</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#proyectos">Arquitectura & Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#experiencia">Enfoque</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-primary btn-sm px-3 rounded-pill" href="https://github.com/bastiantobar" target="_blank" rel="noopener">
+              <i class="bi bi-github me-1"></i> GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="badge badge-status rounded-pill px-3 py-2 mb-3">
+            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;"></i> Disponible para proyectos remotos internacionales
+          </span>
+          <h1 class="display-5 fw-bold mb-3">Bastián Tobar Mori</h1>
+          <p class="lead text-light opacity-75 mb-4">
+            Full-Stack Software Engineer especializado en desarrollo backend empresarial con <strong>Java &amp; Spring Boot</strong>, arquitecturas orientadas a servicios (REST / SOAP) y frontends modernos en <strong>Angular y Vue.js</strong>.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#proyectos" class="btn btn-primary btn-lg px-4 fs-6 fw-semibold">
+              Ver proyectos destacados
+            </a>
+            <a href="https://github.com/bastiantobar" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4 fs-6">
+              <i class="bi bi-github me-2"></i>Perfil en GitHub
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block">
+          <div class="p-4 rounded-4 border border-secondary border-opacity-25 bg-dark bg-opacity-50 font-mono small">
+            <div class="text-info mb-2">// profile.json</div>
+            <div class="text-light">
+              {<br>
+              &nbsp;&nbsp;<span class="text-warning">"role"</span>: "Full-Stack Engineer",<br>
+              &nbsp;&nbsp;<span class="text-warning">"location"</span>: "Chile (Remote)",<br>
+              &nbsp;&nbsp;<span class="text-warning">"coreBackend"</span>: ["Java", "Spring Boot"],<br>
+              &nbsp;&nbsp;<span class="text-warning">"coreFrontend"</span>: ["Angular", "Vue.js"],<br>
+              &nbsp;&nbsp;<span class="text-warning">"databases"</span>: ["Oracle", "SQL"],<br>
+              &nbsp;&nbsp;<span class="text-warning">"integrations"</span>: ["REST", "SOAP/WSDL"]<br>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stack Técnico -->
+  <section id="stack" class="py-5 bg-light">
+    <div class="container py-4">
+      <div class="mb-5">
+        <span class="text-primary fw-semibold font-mono small text-uppercase">Competencias</span>
+        <h2 class="section-title h2 mt-1">Stack Tecnológico</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="stack-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-server"></i></div>
+            <h3 class="h5 fw-bold">Backend Enterprise</h3>
+            <p class="text-muted small">Servicios robustos, alta disponibilidad y lógica de negocio crítica.</p>
+            <div>
+              <span class="tech-pill">Java</span>
+              <span class="tech-pill">Spring Boot</span>
+              <span class="tech-pill">Hibernate / JPA</span>
+              <span class="tech-pill">JSF</span>
+              <span class="tech-pill">Jersey</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="stack-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-window-sidebar"></i></div>
+            <h3 class="h5 fw-bold">Frontend & Portales</h3>
+            <p class="text-muted small">Aplicaciones SPA modulares, microfrontends y portales corporativos.</p>
+            <div>
+              <span class="tech-pill">Angular</span>
+              <span class="tech-pill">Vue.js</span>
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">Bootstrap 5</span>
+              <span class="tech-pill">Modyo DX</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="stack-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-diagram-3"></i></div>
+            <h3 class="h5 fw-bold">APIs & Integración</h3>
+            <p class="text-muted small">Interoperabilidad entre plataformas y pasarelas de pago seguras.</p>
+            <div>
+              <span class="tech-pill">RESTful APIs</span>
+              <span class="tech-pill">SOAP / Axis2</span>
+              <span class="tech-pill">WSDL / OSB</span>
+              <span class="tech-pill">Token UUID</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="stack-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-database-check"></i></div>
+            <h3 class="h5 fw-bold">Datos & Despliegue</h3>
+            <p class="text-muted small">Persistencia relacional, servidores de aplicaciones y CI/CD.</p>
+            <div>
+              <span class="tech-pill">Oracle DB</span>
+              <span class="tech-pill">SQL / PL-SQL</span>
+              <span class="tech-pill">Tomcat</span>
+              <span class="tech-pill">WebLogic</span>
+              <span class="tech-pill">Jenkins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos Destacados -->
+  <section id="proyectos" class="py-5">
+    <div class="container py-4">
+      <div class="mb-5">
+        <span class="text-primary fw-semibold font-mono small text-uppercase">Portafolio Técnico</span>
+        <h2 class="section-title h2 mt-1">Proyectos y Soluciones Destacadas</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Proyecto 1 -->
+        <div class="col-lg-4">
+          <div class="project-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Fintech / Pasarelas</span>
+              <i class="bi bi-shield-lock text-muted fs-5"></i>
+            </div>
+            <h3 class="h5 fw-bold">Integración de Pagos y Tokenización UUID</h3>
+            <p class="text-muted small flex-grow-1">
+              Arquitectura de integración para pasarelas de pago y flujos de pago por enlace mediante servicios SOAP/WSDL y REST, eliminando exposición de datos sensibles en URL mediante tokens UUID temporales.
+            </p>
+            <div class="pt-3 border-top">
+              <span class="tech-pill">Java</span>
+              <span class="tech-pill">Spring Boot</span>
+              <span class="tech-pill">SOAP / WSDL</span>
+              <span class="tech-pill">Oracle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyecto 2 -->
+        <div class="col-lg-4">
+          <div class="project-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge bg-success-subtle text-success border border-success-subtle">Full-Stack / APIs</span>
+              <i class="bi bi-cloud-sun text-muted fs-5"></i>
+            </div>
+            <h3 class="h5 fw-bold">WeatherYr — Agregador Meteorológico</h3>
+            <p class="text-muted small flex-grow-1">
+              Plataforma móvil y backend que consolida en tiempo real datos de 5 APIs externas (clima, calidad del aire, mapas de viento, datos astronómicos y NASA APOD) bajo una interfaz unificada.
+            </p>
+            <div class="pt-3 border-top">
+              <span class="tech-pill">Spring Boot</span>
+              <span class="tech-pill">REST API</span>
+              <span class="tech-pill">Android</span>
+              <span class="tech-pill">Firebase</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyecto 3 -->
+        <div class="col-lg-4">
+          <div class="project-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge bg-dark-subtle text-dark border border-dark-subtle">Enterprise Web</span>
+              <i class="bi bi-layers text-muted fs-5"></i>
+            </div>
+            <h3 class="h5 fw-bold">Ecosistema Microfrontends & Portales Corporativos</h3>
+            <p class="text-muted small flex-grow-1">
+              Desarrollo y mantenimiento de módulos web empresariales para instituciones europeas, integrando componentes en Angular y Vue.js con backends corporativos desplegados en WebLogic y Tomcat.
+            </p>
+            <div class="pt-3 border-top">
+              <span class="tech-pill">Angular</span>
+              <span class="tech-pill">Vue.js</span>
+              <span class="tech-pill">Java EE</span>
+              <span class="tech-pill">Jenkins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enfoque de Ingeniería -->
+  <section id="experiencia" class="py-5 bg-light border-top">
+    <div class="container py-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h2 class="section-title h3 mb-3">Enfoque de Trabajo</h2>
+          <p class="text-muted mb-3">
+            Experiencia colaborando de forma 100% remota desde Chile con equipos de ingeniería en España y Europa, bajo estándares corporativos de trazabilidad, control de versiones y entrega continua.
+          </p>
+          <ul class="list-unstyled text-muted small mb-0">
+            <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Diseño de contratos API limpios (REST JSON y SOAP XML/WSDL).</li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Modernización progresiva de sistemas legacy hacia arquitecturas desacopladas.</li>
+            <li><i class="bi bi-check2-circle text-primary me-2"></i>Diagnóstico profundo end-to-end desde el frontend hasta consultas SQL y logs de servidor.</li>
+          </ul>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 bg-white rounded-4 border shadow-sm">
+            <h3 class="h5 fw-bold mb-2">Contacto Directo</h3>
+            <p class="text-muted small mb-3">
+              ¿Buscas un desarrollador Full-Stack con experiencia en Java, Spring Boot, Angular o Vue?
+            </p>
+            <div class="d-grid gap-2">
+              <a href="https://github.com/bastiantobar" target="_blank" rel="noopener" class="btn btn-dark">
+                <i class="bi bi-github me-2"></i>github.com/bastiantobar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small">
+      <div>&copy; 2026 Bastián Tobar Mori. Desplegado en GitHub Pages.</div>
+      <div class="mt-2 mt-sm-0 font-mono">bastiantobar.github.io</div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
