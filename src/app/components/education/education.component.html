@@ -1,0 +1,29 @@
+<section id="educacion" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Formación Académica</span>
+        <h2 class="section-title">Educación &amp; Especialización</h2>
+        <p class="section-subtitle">
+          Base sólida en ingeniería informática complementada con postgrado europeo en Ingeniería Web y especialización en Machine Learning.
+        </p>
+      </div>
+    </div>
+
+    <div class="edu-grid">
+      @for (edu of education; track edu.degree) {
+        <article class="card edu-card">
+          <div class="edu-top">
+            <span class="edu-monogram font-mono">{{ edu.shortInstitution }}</span>
+            <span class="edu-category">{{ edu.category }}</span>
+          </div>
+
+          <h3 class="edu-degree">{{ edu.degree }}</h3>
+          <div class="edu-institution">{{ edu.institution }}</div>
+          <div class="edu-location font-mono">{{ edu.location }}</div>
+          <p class="edu-focus">{{ edu.focus }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

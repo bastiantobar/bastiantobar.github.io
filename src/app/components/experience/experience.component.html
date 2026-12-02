@@ -1,0 +1,75 @@
+<section id="experiencia" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Trayectoria Profesional</span>
+        <h2 class="section-title">Experiencia Laboral</h2>
+        <p class="section-subtitle">
+          Más de 6 años construyendo soluciones de misión crítica para instituciones financieras en Chile y organismos públicos en Madrid.
+        </p>
+      </div>
+
+      <div class="filter-bar no-print" role="tablist" aria-label="Filtrar experiencia por ámbito">
+        @for (scope of scopes; track scope.id) {
+          <button
+            type="button"
+            role="tab"
+            class="filter-pill"
+            [class.active]="activeScope() === scope.id"
+            [attr.aria-selected]="activeScope() === scope.id"
+            (click)="setScope(scope.id)"
+          >
+            {{ scope.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="timeline">
+      @for (exp of filteredExperiences(); track exp.company + exp.period) {
+        <article class="timeline-item">
+          <div class="timeline-marker" [class.current]="exp.current" aria-hidden="true"></div>
+
+          <div class="card exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-badges">
+                  <span class="scope-badge" [class]="'scope-' + exp.scope">{{ exp.scopeLabel }}</span>
+                  @if (exp.current) {
+                    <span class="current-badge">En curso</span>
+                  }
+                </div>
+                <h3 class="exp-role">{{ exp.role }}</h3>
+                <div class="exp-meta">
+                  <span class="exp-company">{{ exp.company }}</span>
+                  @if (exp.client) {
+                    <span class="meta-sep">·</span>
+                    <span class="exp-client">{{ exp.client }}</span>
+                  }
+                  <span class="meta-sep">·</span>
+                  <span class="exp-location">{{ exp.location }}</span>
+                </div>
+              </div>
+
+              <div class="exp-period font-mono">{{ exp.period }}</div>
+            </div>
+
+            <p class="exp-summary">{{ exp.summary }}</p>
+
+            <ul class="exp-highlights">
+              @for (point of exp.highlights; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+
+            <div class="tech-list exp-tech">
+              @for (tech of exp.technologies; track tech) {
+                <span class="tech-pill">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

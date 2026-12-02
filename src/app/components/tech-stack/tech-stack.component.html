@@ -1,0 +1,85 @@
+<section id="stack" class="section section-surface">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Competencias</span>
+        <h2 class="section-title">Stack Tecnológico</h2>
+        <p class="section-subtitle">
+          Ecosistema técnico consolidado entre banca empresarial, plataformas públicas europeas y desarrollo full-stack moderno.
+        </p>
+      </div>
+
+      <div class="filter-bar no-print" role="tablist" aria-label="Filtrar stack por categoría">
+        @for (filter of filters; track filter.id) {
+          <button
+            type="button"
+            role="tab"
+            class="filter-pill"
+            [class.active]="activeFilter() === filter.id"
+            [attr.aria-selected]="activeFilter() === filter.id"
+            (click)="setFilter(filter.id)"
+          >
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="stack-grid" [class.single]="filteredCategories().length === 1">
+      @for (category of filteredCategories(); track category.id) {
+        <article class="card stack-card">
+          <div class="stack-card-top">
+            <div class="icon-box" aria-hidden="true">
+              @switch (category.icon) {
+                @case ('server') {
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                    <line x1="6" x2="6.01" y1="6" y2="6" />
+                    <line x1="6" x2="6.01" y1="18" y2="18" />
+                  </svg>
+                }
+                @case ('window') {
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="M3 9h18M9 21V9" />
+                  </svg>
+                }
+                @case ('network') {
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="16" y="16" width="6" height="6" rx="1" />
+                    <rect x="2" y="16" width="6" height="6" rx="1" />
+                    <rect x="9" y="2" width="6" height="6" rx="1" />
+                    <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8" />
+                  </svg>
+                }
+                @case ('database') {
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                    <path d="M3 12a9 3 0 0 0 18 0" />
+                  </svg>
+                }
+                @case ('sparkles') {
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+                  </svg>
+                }
+              }
+            </div>
+            <span class="skill-count font-mono">{{ category.skills.length }} tech</span>
+          </div>
+
+          <h3 class="stack-title">{{ category.title }}</h3>
+          <p class="stack-desc">{{ category.description }}</p>
+
+          <div class="tech-list">
+            @for (skill of category.skills; track skill) {
+              <span class="tech-pill">{{ skill }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

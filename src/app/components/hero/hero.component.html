@@ -1,0 +1,80 @@
+<header id="inicio" class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ profile.availability }}
+        </span>
+
+        <h1 class="hero-name">{{ profile.name }}</h1>
+        <p class="hero-role font-mono">{{ profile.degreeTagline }}</p>
+
+        <p class="hero-bio">
+          Desarrollador Full-Stack con <strong>más de 6 años de experiencia</strong> creando, modernizando y manteniendo software empresarial crítico. Especializado en backend con <strong>Java &amp; Spring Boot</strong>, arquitecturas orientadas a servicios (REST / SOAP) y frontends modulares en <strong>Angular y Vue.js</strong> para banca y sector público en Chile y Europa.
+        </p>
+
+        <div class="hero-actions no-print">
+          <a href="#experiencia" class="btn btn-primary">
+            Ver trayectoria
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#proyectos" class="btn btn-outline-light">
+            Proyectos destacados
+          </a>
+          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="code-card" aria-label="Resumen técnico en código">
+        <div class="code-header">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+          </div>
+
+          <div class="code-tabs" role="tablist">
+            @for (tab of codeTabs; track tab.id) {
+              <button
+                type="button"
+                role="tab"
+                class="code-tab font-mono"
+                [class.active]="activeTabId() === tab.id"
+                [attr.aria-selected]="activeTabId() === tab.id"
+                (click)="selectTab(tab.id)"
+              >
+                {{ tab.filename }}
+              </button>
+            }
+          </div>
+
+          <button type="button" class="copy-btn font-mono no-print" (click)="copySnippet()">
+            {{ copied() ? 'Copiado' : 'Copiar' }}
+          </button>
+        </div>
+
+        <pre class="code-body font-mono"><code>@for (line of activeTab().lines; track $index) {@if (line.comment) {<span class="token-comment">{{ line.comment }}</span>
+}@else if (line.key) {  <span class="token-key">{{ line.key }}</span>: <span class="token-val">{{ line.value }}</span>
+}@else {<span class="token-brace">{{ line.value }}</span>
+}}</code></pre>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <div class="stat-value font-mono">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+          <div class="stat-detail">{{ stat.detail }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</header>
