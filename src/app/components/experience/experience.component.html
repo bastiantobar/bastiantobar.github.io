@@ -1,15 +1,15 @@
-<section id="experiencia" class="section">
+<section id="experiencia" class="section-pad">
   <div class="container">
-    <div class="section-header">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4 mb-lg-5">
       <div>
         <span class="section-eyebrow">Trayectoria Profesional</span>
-        <h2 class="section-title">Experiencia Laboral</h2>
-        <p class="section-subtitle">
+        <h2 class="section-title h2 mt-1 mb-2">Experiencia Laboral</h2>
+        <p class="text-muted-custom mb-0 exp-intro">
           Más de 6 años construyendo soluciones de misión crítica para instituciones financieras en Chile y organismos públicos en Madrid.
         </p>
       </div>
 
-      <div class="filter-bar no-print" role="tablist" aria-label="Filtrar experiencia por ámbito">
+      <div class="d-flex flex-wrap gap-2 no-print" role="tablist" aria-label="Filtrar experiencia por ámbito">
         @for (scope of scopes; track scope.id) {
           <button
             type="button"
@@ -30,39 +30,56 @@
         <article class="timeline-item">
           <div class="timeline-marker" [class.current]="exp.current" aria-hidden="true"></div>
 
-          <div class="card exp-card">
-            <div class="exp-header">
+          <div class="card portfolio-card p-3 p-sm-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
               <div>
-                <div class="exp-badges">
-                  <span class="scope-badge" [class]="'scope-' + exp.scope">{{ exp.scopeLabel }}</span>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                  <span
+                    class="badge rounded-pill"
+                    [class.bg-warning-subtle]="exp.scope === 'europa'"
+                    [class.text-warning-emphasis]="exp.scope === 'europa'"
+                    [class.bg-primary-subtle]="exp.scope === 'banca'"
+                    [class.text-primary]="exp.scope === 'banca'"
+                    [class.bg-success-subtle]="exp.scope === 'freelance'"
+                    [class.text-success]="exp.scope === 'freelance'"
+                  >
+                    {{ exp.scopeLabel }}
+                  </span>
+
                   @if (exp.current) {
-                    <span class="current-badge">En curso</span>
+                    <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">
+                      En curso
+                    </span>
                   }
                 </div>
-                <h3 class="exp-role">{{ exp.role }}</h3>
-                <div class="exp-meta">
-                  <span class="exp-company">{{ exp.company }}</span>
+
+                <h3 class="h5 fw-bold mb-1">{{ exp.role }}</h3>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted-custom">
+                  <span class="fw-semibold text-body"><i class="bi bi-building me-1"></i>{{ exp.company }}</span>
                   @if (exp.client) {
-                    <span class="meta-sep">·</span>
-                    <span class="exp-client">{{ exp.client }}</span>
+                    <span>·</span>
+                    <span class="fw-semibold text-primary">{{ exp.client }}</span>
                   }
-                  <span class="meta-sep">·</span>
-                  <span class="exp-location">{{ exp.location }}</span>
+                  <span>·</span>
+                  <span><i class="bi bi-geo-alt me-1"></i>{{ exp.location }}</span>
                 </div>
               </div>
 
-              <div class="exp-period font-mono">{{ exp.period }}</div>
+              <span class="badge period-badge font-mono align-self-start">
+                <i class="bi bi-calendar3 me-1"></i>{{ exp.period }}
+              </span>
             </div>
 
-            <p class="exp-summary">{{ exp.summary }}</p>
+            <p class="small mb-2">{{ exp.summary }}</p>
 
-            <ul class="exp-highlights">
+            <ul class="exp-highlights small text-muted-custom mb-3">
               @for (point of exp.highlights; track point) {
                 <li>{{ point }}</li>
               }
             </ul>
 
-            <div class="tech-list exp-tech">
+            <div class="d-flex flex-wrap gap-1 pt-3 border-top">
               @for (tech of exp.technologies; track tech) {
                 <span class="tech-pill">{{ tech }}</span>
               }

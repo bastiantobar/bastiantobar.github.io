@@ -1,78 +1,82 @@
 <header id="inicio" class="hero">
   <div class="hero-grid-bg" aria-hidden="true"></div>
 
-  <div class="container hero-content">
-    <div class="hero-main">
-      <div class="hero-copy">
-        <span class="status-badge">
-          <span class="status-dot" aria-hidden="true"></span>
+  <div class="container position-relative z-1">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-12 col-lg-7">
+        <span class="badge status-badge rounded-pill px-3 py-2 mb-3">
+          <i class="bi bi-circle-fill me-2 status-dot"></i>
           {{ profile.availability }}
         </span>
 
-        <h1 class="hero-name">{{ profile.name }}</h1>
-        <p class="hero-role font-mono">{{ profile.degreeTagline }}</p>
+        <h1 class="display-5 fw-bold text-white mb-2 hero-name">{{ profile.name }}</h1>
+        <p class="font-mono small text-info-emphasis hero-role mb-3">
+          {{ profile.degreeTagline }}
+        </p>
 
-        <p class="hero-bio">
+        <p class="lead hero-bio mb-4">
           Desarrollador Full-Stack con <strong>más de 6 años de experiencia</strong> creando, modernizando y manteniendo software empresarial crítico. Especializado en backend con <strong>Java &amp; Spring Boot</strong>, arquitecturas orientadas a servicios (REST / SOAP) y frontends modulares en <strong>Angular y Vue.js</strong> para banca y sector público en Chile y Europa.
         </p>
 
-        <div class="hero-actions no-print">
-          <a href="#experiencia" class="btn btn-primary">
-            Ver trayectoria
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
+        <div class="d-flex flex-wrap gap-2 gap-sm-3 no-print">
+          <a href="#experiencia" class="btn btn-primary btn-lg px-4 fs-6 fw-semibold">
+            Ver trayectoria <i class="bi bi-arrow-right ms-1"></i>
           </a>
-          <a href="#proyectos" class="btn btn-outline-light">
+          <a href="#proyectos" class="btn btn-outline-light btn-lg px-4 fs-6">
             Proyectos destacados
           </a>
-          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
-            LinkedIn
+          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg px-3 fs-6">
+            <i class="bi bi-linkedin me-1"></i> LinkedIn
           </a>
         </div>
       </div>
 
-      <div class="code-card" aria-label="Resumen técnico en código">
-        <div class="code-header">
-          <div class="window-dots" aria-hidden="true">
-            <span class="dot red"></span>
-            <span class="dot amber"></span>
-            <span class="dot green"></span>
+      <div class="col-12 col-lg-5">
+        <div class="code-card rounded-4 overflow-hidden shadow-lg" aria-label="Resumen técnico en código">
+          <div class="code-header d-flex align-items-center gap-2 px-3 py-2">
+            <div class="window-dots d-flex gap-1" aria-hidden="true">
+              <span class="dot bg-danger"></span>
+              <span class="dot bg-warning"></span>
+              <span class="dot bg-success"></span>
+            </div>
+
+            <div class="d-flex gap-1 flex-grow-1 overflow-x-auto" role="tablist">
+              @for (tab of codeTabs; track tab.id) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="code-tab font-mono"
+                  [class.active]="activeTabId() === tab.id"
+                  [attr.aria-selected]="activeTabId() === tab.id"
+                  (click)="selectTab(tab.id)"
+                >
+                  {{ tab.filename }}
+                </button>
+              }
+            </div>
+
+            <button type="button" class="copy-btn font-mono no-print" (click)="copySnippet()">
+              <i class="bi me-1" [class.bi-check2]="copied()" [class.bi-clipboard]="!copied()"></i>
+              {{ copied() ? 'Copiado' : 'Copiar' }}
+            </button>
           </div>
 
-          <div class="code-tabs" role="tablist">
-            @for (tab of codeTabs; track tab.id) {
-              <button
-                type="button"
-                role="tab"
-                class="code-tab font-mono"
-                [class.active]="activeTabId() === tab.id"
-                [attr.aria-selected]="activeTabId() === tab.id"
-                (click)="selectTab(tab.id)"
-              >
-                {{ tab.filename }}
-              </button>
-            }
-          </div>
-
-          <button type="button" class="copy-btn font-mono no-print" (click)="copySnippet()">
-            {{ copied() ? 'Copiado' : 'Copiar' }}
-          </button>
-        </div>
-
-        <pre class="code-body font-mono"><code>@for (line of activeTab().lines; track $index) {@if (line.comment) {<span class="token-comment">{{ line.comment }}</span>
+          <pre class="code-body font-mono mb-0"><code>@for (line of activeTab().lines; track $index) {@if (line.comment) {<span class="token-comment">{{ line.comment }}</span>
 }@else if (line.key) {  <span class="token-key">{{ line.key }}</span>: <span class="token-val">{{ line.value }}</span>
 }@else {<span class="token-brace">{{ line.value }}</span>
 }}</code></pre>
+        </div>
       </div>
     </div>
 
-    <div class="hero-stats">
+    <div class="row g-3 mt-4 pt-4 hero-stats-row">
       @for (stat of stats; track stat.label) {
-        <div class="stat-item">
-          <div class="stat-value font-mono">{{ stat.value }}</div>
-          <div class="stat-label">{{ stat.label }}</div>
-          <div class="stat-detail">{{ stat.detail }}</div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-item h-100 p-3 rounded-3">
+            <div class="stat-value font-mono fw-bold">{{ stat.value }}</div>
+            <div class="stat-label fw-semibold text-white">{{ stat.label }}</div>
+            <div class="stat-detail">{{ stat.detail }}</div>
+          </div>
         </div>
       }
     </div>

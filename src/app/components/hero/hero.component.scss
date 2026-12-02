@@ -1,11 +1,17 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.24), transparent 46%),
+  background: radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.25), transparent 46%),
     radial-gradient(circle at 86% 80%, rgba(14, 165, 233, 0.16), transparent 42%),
     linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-end) 100%);
   color: #f8fafc;
-  padding: 5.5rem 0 4rem;
+  padding: 4.5rem 0 3.75rem;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    padding: 5.75rem 0 4.5rem;
+  }
 }
 
 .hero-grid-bg {
@@ -18,60 +24,34 @@
   pointer-events: none;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-main {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
 .status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--radius-pill);
   background-color: rgba(34, 197, 94, 0.14);
   border: 1px solid rgba(74, 222, 128, 0.32);
   color: #86efac;
-  font-size: 0.82rem;
   font-weight: 500;
-  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.4;
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #4ade80;
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+  font-size: 0.5rem;
+  color: #4ade80;
+  vertical-align: middle;
 }
 
 .hero-name {
-  font-size: clamp(2.2rem, 4.5vw, 3.35rem);
-  font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin-bottom: 0.65rem;
-  color: #ffffff;
 }
 
 .hero-role {
-  font-size: 0.92rem;
-  color: #93c5fd;
-  margin-bottom: 1.25rem;
+  color: #93c5fd !important;
 }
 
 .hero-bio {
-  font-size: 1.04rem;
+  font-size: 1.03rem;
   color: #cbd5e1;
-  max-width: 640px;
-  margin-bottom: 1.75rem;
   line-height: 1.7;
 
   strong {
@@ -80,64 +60,36 @@
   }
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* Interactive Code Card */
 .code-card {
-  background: rgba(15, 23, 42, 0.82);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.22);
   backdrop-filter: blur(10px);
 }
 
 .code-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 1rem;
-  background: rgba(2, 6, 23, 0.55);
+  background: rgba(2, 6, 23, 0.6);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
-.window-dots {
-  display: flex;
-  gap: 0.35rem;
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  .red { background: #ef4444; }
-  .amber { background: #f59e0b; }
-  .green { background: #22c55e; }
-}
-
-.code-tabs {
-  display: flex;
-  gap: 0.3rem;
-  flex: 1;
+.window-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
 .code-tab {
   border: none;
   background: transparent;
   color: #94a3b8;
-  font-size: 0.75rem;
-  padding: 0.25rem 0.6rem;
+  font-size: 0.74rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
 
   &.active {
-    background: rgba(59, 130, 246, 0.22);
+    background: rgba(59, 130, 246, 0.24);
     color: #e0f2fe;
   }
 }
@@ -147,9 +99,10 @@
   background: rgba(30, 41, 59, 0.7);
   color: #cbd5e1;
   font-size: 0.72rem;
-  padding: 0.22rem 0.6rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
 
   &:hover {
     border-color: #60a5fa;
@@ -158,10 +111,9 @@
 }
 
 .code-body {
-  margin: 0;
-  padding: 1.25rem;
-  font-size: 0.81rem;
-  line-height: 1.68;
+  padding: 1.15rem 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.65;
   overflow-x: auto;
   color: #e2e8f0;
 }
@@ -171,53 +123,25 @@
 .token-val { color: #93c5fd; }
 .token-brace { color: #cbd5e1; }
 
-/* Stats Strip */
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin-top: 3.25rem;
-  padding-top: 2rem;
+.hero-stats-row {
   border-top: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .stat-item {
-  padding: 0.9rem 1rem;
-  border-radius: var(--radius-md);
   background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.15);
 }
 
 .stat-value {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.2rem;
   color: #60a5fa;
-  margin-bottom: 0.2rem;
 }
 
 .stat-label {
   font-size: 0.88rem;
-  font-weight: 600;
-  color: #f8fafc;
 }
 
 .stat-detail {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: #94a3b8;
-  margin-top: 0.15rem;
-}
-
-@media (min-width: 960px) {
-  .hero {
-    padding: 6.25rem 0 4.5rem;
-  }
-
-  .hero-main {
-    grid-template-columns: 1.25fr 0.95fr;
-    gap: 3rem;
-  }
-
-  .hero-stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }

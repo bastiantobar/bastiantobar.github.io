@@ -1,69 +1,57 @@
-<section id="proyectos" class="section section-surface">
+<section id="proyectos" class="section-pad section-surface">
   <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="section-eyebrow">Portafolio Técnico</span>
-        <h2 class="section-title">Proyectos y Soluciones Destacadas</h2>
-        <p class="section-subtitle">
-          Arquitecturas e integraciones de producción en pagos seguros, agregación de APIs, banca empresarial y plataformas públicas.
-        </p>
-      </div>
+    <div class="mb-4 mb-lg-5">
+      <span class="section-eyebrow">Portafolio Técnico</span>
+      <h2 class="section-title h2 mt-1 mb-2">Proyectos y Soluciones Destacadas</h2>
+      <p class="text-muted-custom mb-0 proj-intro">
+        Arquitecturas e integraciones de producción en pagos seguros, agregación de APIs, banca empresarial y plataformas públicas.
+      </p>
     </div>
 
-    <div class="projects-grid">
+    <div class="row g-4">
       @for (project of projects; track project.title) {
-        <article class="card project-card">
-          <div class="project-top">
-            <span class="project-badge" [class]="'accent-' + project.accent">
-              {{ project.badge }}
-            </span>
+        <div class="col-12 col-lg-6">
+          <article class="card portfolio-card h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [class.bg-primary-subtle]="project.accent === 'blue'"
+                [class.text-primary]="project.accent === 'blue'"
+                [class.bg-success-subtle]="project.accent === 'emerald'"
+                [class.text-success]="project.accent === 'emerald'"
+                [class.bg-info-subtle]="project.accent === 'indigo'"
+                [class.text-info-emphasis]="project.accent === 'indigo'"
+                [class.bg-warning-subtle]="project.accent === 'amber'"
+                [class.text-warning-emphasis]="project.accent === 'amber'"
+              >
+                {{ project.badge }}
+              </span>
 
-            <span class="project-icon" aria-hidden="true">
-              @switch (project.icon) {
-                @case ('shield') {
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
+              <span class="fs-5 text-muted-custom" aria-hidden="true">
+                @switch (project.icon) {
+                  @case ('shield') { <i class="bi bi-shield-lock"></i> }
+                  @case ('cloud') { <i class="bi bi-cloud-sun"></i> }
+                  @case ('layers') { <i class="bi bi-layers"></i> }
+                  @case ('cpu') { <i class="bi bi-cpu"></i> }
                 }
-                @case ('cloud') {
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.947 12.65a4 4 0 0 0-5.925-4.128" />
-                    <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
-                  </svg>
-                }
-                @case ('layers') {
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
-                    <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
-                    <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
-                  </svg>
-                }
-                @case ('cpu') {
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="16" height="16" x="4" y="4" rx="2" />
-                    <rect width="6" height="6" x="9" y="9" rx="1" />
-                    <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
-                  </svg>
-                }
+              </span>
+            </div>
+
+            <h3 class="h5 fw-bold mb-2">{{ project.title }}</h3>
+            <p class="text-muted-custom small mb-3 flex-grow-1">{{ project.description }}</p>
+
+            <div class="project-impact small mb-3">
+              <span class="font-mono fw-semibold text-primary me-1">Impacto:</span>
+              <span>{{ project.impact }}</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-1 pt-3 border-top">
+              @for (tech of project.technologies; track tech) {
+                <span class="tech-pill">{{ tech }}</span>
               }
-            </span>
-          </div>
-
-          <h3 class="project-title">{{ project.title }}</h3>
-          <p class="project-desc">{{ project.description }}</p>
-
-          <div class="project-impact">
-            <span class="impact-label font-mono">Impacto:</span>
-            <span>{{ project.impact }}</span>
-          </div>
-
-          <div class="tech-list project-tech">
-            @for (tech of project.technologies; track tech) {
-              <span class="tech-pill">{{ tech }}</span>
-            }
-          </div>
-        </article>
+            </div>
+          </article>
+        </div>
       }
     </div>
   </div>

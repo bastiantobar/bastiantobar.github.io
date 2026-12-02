@@ -1,6 +1,6 @@
 # bastiantobar.github.io
 
-Portafolio profesional de **Bastián Tobar Mori** — Full-Stack Software Engineer — desarrollado en **Angular 19** con componentes standalone, Angular Signals, modo claro/oscuro y despliegue automatizado a **GitHub Pages**.
+Portafolio profesional de **Bastián Tobar Mori** — Full-Stack Software Engineer — desarrollado en **Angular 19** con **Bootstrap 5.3 + Bootstrap Icons**, componentes standalone, Angular Signals, modo claro/oscuro responsivo y despliegue automatizado a **GitHub Pages**.
 
 ## Estructura
 

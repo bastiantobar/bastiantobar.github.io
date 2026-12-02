@@ -12,6 +12,7 @@ export class ThemeService {
       const mode = this.theme();
       if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('data-theme', mode);
+        document.documentElement.setAttribute('data-bs-theme', mode);
       }
       try {
         localStorage.setItem(this.storageKey, mode);

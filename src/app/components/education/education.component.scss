@@ -1,71 +1,13 @@
-.edu-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-.edu-card {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.edu-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.1rem;
+.edu-intro {
+  max-width: 640px;
 }
 
 .edu-monogram {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.35rem 0.7rem;
-  border-radius: 9px;
-  background-color: var(--bg-icon-box);
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-
-.edu-category {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-subtle);
-  background-color: var(--bg-pill);
-  padding: 0.22rem 0.6rem;
-  border-radius: var(--radius-pill);
-}
-
-.edu-degree {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 0.3rem;
-}
-
-.edu-institution {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 0.2rem;
-}
-
-.edu-location {
-  font-size: 0.78rem;
-  color: var(--accent);
-  margin-bottom: 0.85rem;
-}
-
-.edu-focus {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  margin-bottom: 0;
-}
-
-@media (min-width: 820px) {
-  .edu-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  padding: 0.35rem 0.75rem;
+  border-radius: 10px;
+  background-color: var(--icon-box-bg);
+  color: var(--accent-color);
+  font-size: 0.84rem;
 }
